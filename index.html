@@ -258,25 +258,40 @@
       });
     }
 
-    async function initCatalog() {
-      renderProducts(FALLBACK_PRODUCTS);
-      if (SUPABASE_URL.startsWith('http')) {
-        const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-        const { data, error } = await supabase.from('products').select('*').order('sort_order', { ascending: true }).order('created_at', { ascending: false });
-        if (!error && data && data.length) renderProducts(data);
-      }
-    }
-
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
-        grid.querySelectorAll('.product-card').forEach(card => {
-          card.classList.toggle('hidden', filter !== 'all' && card.dataset.category !== filter);
+    function bindTabs() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const filter = btn.dataset.filter;
+          grid.querySelectorAll('.product-card').forEach(card => {
+            card.classList.toggle('hidden', filter !== 'all' && card.dataset.category !== filter);
+          });
         });
       });
-    });
+    }
+
+    async function initCatalog() {
+      renderProducts(FALLBACK_PRODUCTS);
+      bindTabs();
+
+      if (SUPABASE_URL.startsWith('http')) {
+        const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        const [{ data: cats }, { data: prods, error }] = await Promise.all([
+          supabase.from('categories').select('*').order('sort_order', { ascending: true }),
+          supabase.from('products').select('*').order('sort_order', { ascending: true }).order('created_at', { ascending: false })
+        ]);
+
+        if (cats && cats.length) {
+          const tabsNav = document.getElementById('catalogTabs');
+          tabsNav.innerHTML = `<button class="tab-btn active" data-filter="all">Tout voir</button>` +
+            cats.map(c => `<button class="tab-btn" data-filter="${c.slug}">${c.label}</button>`).join('');
+          bindTabs();
+        }
+
+        if (!error && prods && prods.length) renderProducts(prods);
+      }
+    }
 
     document.getElementById('currentYear').textContent = new Date().getFullYear();
     document.getElementById('mobileToggle').addEventListener('click', () => document.getElementById('mainNav').classList.toggle('open'));
