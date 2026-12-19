@@ -9,30 +9,40 @@
     :root { --red:#F04E45; --dark:#16181B; --card:#FFFFFF; --bg:#F4F5F7; --muted:#5A606A; --border:#E2E6EC; --ok:#15803D; }
     * { box-sizing:border-box; margin:0; padding:0; }
     body { font-family:'Plus Jakarta Sans',sans-serif; background:var(--bg); color:var(--dark); padding:20px; }
-    .wrap { max-width:920px; margin:0 auto; }
+    .wrap { max-width:980px; margin:0 auto; }
     .top { background:var(--dark); color:#fff; padding:18px 22px; border-radius:14px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:20px; }
     .top h1 { font-family:'Montserrat',sans-serif; font-size:1.15rem; }
     .top span { color:#FF7B73; font-size:0.85rem; }
     .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px; margin-bottom:20px; box-shadow:0 8px 24px rgba(0,0,0,0.04); }
-    h2 { font-family:'Montserrat',sans-serif; font-size:1.05rem; margin-bottom:14px; }
+    .row-head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+    h2 { font-family:'Montserrat',sans-serif; font-size:1.05rem; }
     .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .grid3 { display:grid; grid-template-columns:1fr 1fr auto; gap:12px; align-items:end; }
     label { display:block; font-size:0.82rem; font-weight:700; margin-bottom:6px; }
-    input, select, textarea { width:100%; padding:12px 14px; border:1px solid var(--border); border-radius:10px; font-family:inherit; font-size:0.95rem; background:#fff; }
-    textarea { min-height:92px; resize:vertical; }
-    .btn { border:none; border-radius:10px; padding:12px 18px; font-family:'Montserrat',sans-serif; font-weight:700; font-size:0.85rem; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:8px; }
-    .btn-red { background:var(--red); color:#fff; width:100%; padding:14px; font-size:0.95rem; }
+    input, select, textarea { width:100%; padding:11px 13px; border:1px solid var(--border); border-radius:10px; font-family:inherit; font-size:0.93rem; background:#fff; }
+    textarea { min-height:84px; resize:vertical; }
+    .btn { border:none; border-radius:10px; padding:10px 15px; font-family:'Montserrat',sans-serif; font-weight:700; font-size:0.82rem; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:6px; }
+    .btn-red { background:var(--red); color:#fff; }
     .btn-dark { background:var(--dark); color:#fff; }
     .btn-soft { background:#EEF1F4; color:var(--dark); }
     .btn-danger { background:#FEE2E2; color:#991B1B; }
-    .msg { margin-top:12px; font-size:0.9rem; font-weight:600; color:var(--ok); }
+    .msg { margin-top:10px; font-size:0.88rem; font-weight:600; color:var(--ok); }
     .err { color:#B91C1C; }
-    .item { display:flex; gap:14px; align-items:center; justify-content:space-between; border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:12px; flex-wrap:wrap; }
-    .item-left { display:flex; gap:12px; align-items:center; flex:1 1 320px; }
+    .item { border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:12px; }
+    .item-top { display:flex; gap:14px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+    .item-left { display:flex; gap:12px; align-items:center; flex:1 1 340px; }
     .thumbs { display:flex; gap:6px; flex-wrap:wrap; }
-    .thumbs img { width:58px; height:44px; object-fit:cover; border-radius:6px; border:1px solid var(--border); }
+    .thumb-wrap { position:relative; }
+    .thumb-wrap img { width:64px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border); }
+    .thumb-del { position:absolute; top:-6px; right:-6px; width:18px; height:18px; border-radius:50%; border:none; background:#16181B; color:#fff; font-size:11px; cursor:pointer; line-height:1; }
     .item-actions { display:flex; gap:8px; flex-wrap:wrap; }
+    .edit-box { margin-top:14px; padding-top:14px; border-top:1px dashed var(--border); display:none; }
+    .edit-box.open { display:block; }
+    .cat-pills { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .cat-pill { display:inline-flex; align-items:center; gap:8px; background:#F4F5F7; border:1px solid var(--border); border-radius:999px; padding:6px 12px; font-size:0.82rem; font-weight:600; }
+    .cat-pill button { border:none; background:none; color:#991B1B; font-weight:800; cursor:pointer; }
     .hidden { display:none; }
-    @media (max-width:640px) { .grid2 { grid-template-columns:1fr; } }
+    @media (max-width:700px) { .grid2, .grid3 { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -42,7 +52,10 @@
       <h1>SARL inHouse — Gestion Catalogue</h1>
       <span id="who">Espace réservé à Sofiane & Amina</span>
     </div>
-    <button id="logoutBtn" class="btn btn-soft hidden" type="button">Déconnexion</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a href="index.html" class="btn btn-soft">Voir le site</a>
+      <button id="logoutBtn" class="btn btn-soft hidden" type="button">Déconnexion</button>
+    </div>
   </div>
 
   <!-- CONNEXION -->
@@ -57,26 +70,39 @@
         <label for="password">Password</label>
         <input id="password" type="password" placeholder="Mot de passe" required autocomplete="current-password">
       </div>
-      <button class="btn btn-red" type="submit">Se connecter</button>
+      <button class="btn btn-red" style="width:100%;padding:13px;" type="submit">Se connecter</button>
       <div id="loginMsg" class="msg err"></div>
     </form>
   </div>
 
   <!-- APP ADMIN -->
   <div id="adminApp" class="hidden">
+    <!-- RUBRIQUES -->
     <div class="card">
-      <h2>Ajouter un produit ou une photo</h2>
+      <h2>Rubriques du catalogue</h2>
+      <form id="catForm" class="grid3">
+        <div>
+          <label for="catLabel">Nom de la rubrique</label>
+          <input id="catLabel" type="text" placeholder="Ex. Plinthes & Accessoires" required>
+        </div>
+        <div>
+          <label for="catSlug">Identifiant (optionnel)</label>
+          <input id="catSlug" type="text" placeholder="Ex. plinthes">
+        </div>
+        <button class="btn btn-dark" type="submit">+ Ajouter rubrique</button>
+      </form>
+      <div id="catMsg" class="msg"></div>
+      <div id="catList" class="cat-pills"></div>
+    </div>
+
+    <!-- AJOUTER -->
+    <div class="card">
+      <h2>Ajouter un produit</h2>
       <form id="addForm">
         <div class="grid2" style="margin-bottom:12px;">
           <div>
             <label for="category">Rubrique du catalogue</label>
-            <select id="category" required>
-              <option value="parquet">Parquets MyFloor</option>
-              <option value="sols-ext">PVC & Extérieurs</option>
-              <option value="menuiserie">Portes & Escaliers</option>
-              <option value="agencement">Cuisines & Agencement</option>
-              <option value="vitrage">Films Vitrage</option>
-            </select>
+            <select id="category" required></select>
           </div>
           <div>
             <label for="badge">Badge (optionnel)</label>
@@ -97,21 +123,26 @@
           <label for="description">Description</label>
           <textarea id="description" placeholder="Décris le produit, l'usage, les finitions..."></textarea>
         </div>
-        <div style="margin-bottom:14px;">
-          <label for="specs">Détails rapides séparés par des virgules (optionnel)</label>
+        <div style="margin-bottom:12px;">
+          <label for="specs">Détails rapides séparés par des virgules</label>
           <input id="specs" type="text" placeholder="Ex. 10 mm, Clic 5G, Garantie 30 ans">
         </div>
-        <div style="margin-bottom:16px;">
+        <div style="margin-bottom:14px;">
           <label for="photos">Photos (1 ou plusieurs)</label>
           <input id="photos" type="file" accept="image/*" multiple>
         </div>
-        <button id="publishBtn" class="btn btn-red" type="submit">Publier sur le site</button>
+        <button id="publishBtn" class="btn btn-red" style="width:100%;padding:13px;" type="submit">Publier sur le site</button>
         <div id="addMsg" class="msg"></div>
       </form>
     </div>
 
+    <!-- LISTE & MODIFICATION -->
     <div class="card">
-      <h2>Produits actuellement sur le site</h2>
+      <div class="row-head">
+        <h2>Produits actuellement sur le site</h2>
+        <button id="seedBtn" class="btn btn-soft" type="button">Importer les 6 produits de base</button>
+      </div>
+      <div id="listMsg" class="msg"></div>
       <div id="list"></div>
     </div>
   </div>
@@ -129,6 +160,23 @@
     'amina.bouaoud@inhouse.dz': 'amina.bouaoud@inhouse.dz'
   };
 
+  const DEFAULT_CATEGORIES = [
+    { slug: 'parquet', label: 'Parquets MyFloor', sort_order: 1 },
+    { slug: 'sols-ext', label: 'PVC & Extérieurs', sort_order: 2 },
+    { slug: 'menuiserie', label: 'Portes & Escaliers', sort_order: 3 },
+    { slug: 'agencement', label: 'Cuisines & Agencement', sort_order: 4 },
+    { slug: 'vitrage', label: 'Films Vitrage', sort_order: 5 }
+  ];
+
+  const DEFAULT_PRODUCTS = [
+    { category:'parquet', badge:'Exclusivité Algérie', subtitle:'MyFloor by Swiss Krono', title:'Collections Cottage, Chalet & Atlas Oak', description:'Parquets stratifiés haut de gamme fabriqués en Allemagne (réf. MV 865, MV 807, Atlas Oak...).', specs:['8/10/12 mm','AC5/32-33','Clic 5G'], images:['images/atlas_oak.jpg'], whatsapp_text:'Bonjour SARL inHouse, devis MyFloor.', sort_order:1 },
+    { category:'sols-ext', badge:'Exclusivité Showroom', subtitle:'Revêtements Souples', title:'Parquet PVC Auto-Adhésif Gerflor®', description:'Lames PVC décor bois avec pose auto-adhésive rapide.', specs:['Gerflor®','Auto-adhésif'], images:['images/parquet_pvc_gerflor.jpg','images/Auto-Adh_sif_Gerflor_1.jpeg','images/Auto-Adh_sif_Gerflor_2.jpeg'], whatsapp_text:'Bonjour SARL inHouse, devis Gerflor.', sort_order:2 },
+    { category:'sols-ext', badge:'Terrasse & Piscine', subtitle:'Aménagement Extérieur', title:'Parquet Composite & Dalles Bois Extérieures', description:'Terrasses, balcons et contours de piscine.', specs:['Composite','Sapelli'], images:['images/Parquet_Composite_Dalles_Bois_Ext_rieures.png'], whatsapp_text:'Bonjour SARL inHouse, devis extérieur.', sort_order:3 },
+    { category:'menuiserie', badge:'Bois Massif', subtitle:'Menuiserie Architecture', title:'Portes Sapelli & Habillage d\'Escaliers', description:'Portes pivotantes et marches sur mesure.', specs:['Sapelli','Pivot'], images:['images/porte_sapelli.png','images/Habillage_d_Escaliers.png'], whatsapp_text:'Bonjour SARL inHouse, devis menuiserie.', sort_order:4 },
+    { category:'agencement', badge:'Sur Mesure', subtitle:'Agencement Intérieur', title:'Cuisines, Dressings, Vasques Corian & Boutiques', description:'Cuisines Egger/chêne, ferrures Blum et agencement.', specs:['Egger','Blum','Corian'], images:['images/Cuisines_Dressings_Vasques_Corian_Boutiques1.png'], whatsapp_text:'Bonjour SARL inHouse, devis agencement.', sort_order:5 },
+    { category:'vitrage', badge:'Origine USA', subtitle:'Protection Solaire', title:'Film Anti-Chaleur & Anti-UV Chrome 285 XC', description:'Réduit la chaleur et protège des UV.', specs:['90% solaire','99% UV'], images:['images/Film_Anti-Chaleur_Anti-UV_Chrome_285_XC.png'], whatsapp_text:'Bonjour SARL inHouse, devis film.', sort_order:6 }
+  ];
+
   const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
   const loginCard = document.getElementById('loginCard');
@@ -136,7 +184,15 @@
   const who = document.getElementById('who');
   const logoutBtn = document.getElementById('logoutBtn');
   const listEl = document.getElementById('list');
+  const listMsg = document.getElementById('listMsg');
   const addMsg = document.getElementById('addMsg');
+  const catSelect = document.getElementById('category');
+  const catList = document.getElementById('catList');
+  const catMsg = document.getElementById('catMsg');
+
+  let categories = [...DEFAULT_CATEGORIES];
+
+  const slugify = (str) => str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
   async function compressImage(file, maxW = 1400, quality = 0.82) {
     const bmp = await createImageBitmap(file);
@@ -174,7 +230,7 @@
     loginCard.classList.add('hidden');
     adminApp.classList.remove('hidden');
     logoutBtn.classList.remove('hidden');
-    loadProducts();
+    refreshAll();
   }
 
   document.getElementById('loginForm').addEventListener('submit', async (e) => {
@@ -185,21 +241,50 @@
     loginMsg.textContent = '';
 
     const email = ALLOWED_USERS[u];
-    if (!email) {
-      loginMsg.textContent = 'Utilisateur inconnu (Sofiane ou Amina).';
-      return;
-    }
+    if (!email) { loginMsg.textContent = 'Utilisateur inconnu (Sofiane ou Amina).'; return; }
     const { data, error } = await supabase.auth.signInWithPassword({ email, password: p });
-    if (error) {
-      loginMsg.textContent = 'Identifiants incorrects.';
-      return;
-    }
+    if (error) { loginMsg.textContent = 'Identifiants incorrects.'; return; }
     showSession(data.user);
   });
 
   logoutBtn.addEventListener('click', async () => {
     await supabase.auth.signOut();
     showSession(null);
+  });
+
+  async function loadCategories() {
+    const { data, error } = await supabase.from('categories').select('*').order('sort_order', { ascending: true });
+    categories = (!error && data && data.length) ? data : DEFAULT_CATEGORIES;
+
+    catSelect.innerHTML = categories.map(c => `<option value="${c.slug}">${c.label}</option>`).join('');
+    catList.innerHTML = categories.map(c => `
+      <span class="cat-pill">
+        ${c.label} <small style="color:#5A606A;">(${c.slug})</small>
+        <button type="button" title="Supprimer rubrique" data-del-cat="${c.slug}">×</button>
+      </span>
+    `).join('');
+
+    catList.querySelectorAll('[data-del-cat]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const slug = btn.dataset.delCat;
+        if (!confirm(`Supprimer la rubrique "${slug}" ?`)) return;
+        const { error: err } = await supabase.from('categories').delete().eq('slug', slug);
+        catMsg.classList.toggle('err', !!err);
+        catMsg.textContent = err ? err.message : 'Rubrique supprimée.';
+        await loadCategories();
+      });
+    });
+  }
+
+  document.getElementById('catForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const label = document.getElementById('catLabel').value.trim();
+    const slug = slugify(document.getElementById('catSlug').value.trim() || label);
+    if (!label || !slug) return;
+    const { error } = await supabase.from('categories').upsert({ slug, label, sort_order: categories.length + 1 });
+    catMsg.classList.toggle('err', !!error);
+    catMsg.textContent = error ? error.message : `Rubrique "${label}" enregistrée.`;
+    if (!error) { e.target.reset(); await loadCategories(); }
   });
 
   document.getElementById('addForm').addEventListener('submit', async (e) => {
@@ -236,48 +321,124 @@
     }
   });
 
+  document.getElementById('seedBtn').addEventListener('click', async () => {
+    listMsg.classList.remove('err');
+    listMsg.textContent = 'Importation en cours...';
+    const { error } = await supabase.from('products').insert(DEFAULT_PRODUCTS);
+    if (error) {
+      listMsg.classList.add('err');
+      listMsg.textContent = 'Erreur : ' + error.message;
+      return;
+    }
+    listMsg.textContent = '6 produits de base importés.';
+    await loadProducts();
+  });
+
   async function loadProducts() {
+    listMsg.textContent = '';
     const { data, error } = await supabase.from('products').select('*').order('sort_order', { ascending: true }).order('created_at', { ascending: false });
-    if (error) { listEl.textContent = error.message; return; }
+    if (error) {
+      listEl.innerHTML = `<div class="msg err">${error.message}</div>`;
+      return;
+    }
     listEl.innerHTML = '';
+    if (!data.length) {
+      listEl.innerHTML = '<p style="color:#5A606A;">Aucun produit dans Supabase pour le moment. Clique sur « Importer les 6 produits de base » ou ajoute un produit ci-dessus.</p>';
+      return;
+    }
 
     for (const p of data) {
       const row = document.createElement('div');
       row.className = 'item';
+      const catOptions = categories.map(c => `<option value="${c.slug}" ${c.slug === p.category ? 'selected' : ''}>${c.label}</option>`).join('');
+      const thumbsHtml = (p.images || []).map((src, idx) => `
+        <div class="thumb-wrap">
+          <img src="${src}" alt="">
+          <button type="button" class="thumb-del" title="Retirer photo" data-rm-img="${idx}">×</button>
+        </div>
+      `).join('');
+
       row.innerHTML = `
-        <div class="item-left">
-          <div class="thumbs">${(p.images || []).map(src => `<img src="${src}" alt="">`).join('')}</div>
-          <div>
-            <strong>${p.title}</strong>
-            <div style="font-size:0.82rem;color:#5A606A;">${p.category} • ${p.description || ''}</div>
+        <div class="item-top">
+          <div class="item-left">
+            <div class="thumbs">${thumbsHtml}</div>
+            <div>
+              <strong>${p.title}</strong>
+              <div style="font-size:0.82rem;color:#5A606A;">${p.category} • ${p.badge || ''} • ${p.description || ''}</div>
+            </div>
+          </div>
+          <div class="item-actions">
+            <button type="button" class="btn btn-soft" data-edit>Modifier</button>
+            <label class="btn btn-soft" style="margin:0;cursor:pointer;">
+              + Photo
+              <input type="file" accept="image/*" multiple style="display:none;" data-add-photo>
+            </label>
+            <button type="button" class="btn btn-danger" data-del>Supprimer</button>
           </div>
         </div>
-        <div class="item-actions">
-          <label class="btn btn-soft" style="margin:0;cursor:pointer;">
-            + Photo
-            <input type="file" accept="image/*" multiple style="display:none;" data-add-photo="${p.id}">
-          </label>
-          <button type="button" class="btn btn-danger" data-del="${p.id}">Supprimer</button>
-        </div>
+        <form class="edit-box" data-edit-form>
+          <div class="grid2" style="margin-bottom:10px;">
+            <div><label>Nom</label><input name="title" value="${(p.title || '').replace(/"/g, '&quot;')}" required></div>
+            <div><label>Rubrique</label><select name="category">${catOptions}</select></div>
+          </div>
+          <div class="grid2" style="margin-bottom:10px;">
+            <div><label>Badge</label><input name="badge" value="${(p.badge || '').replace(/"/g, '&quot;')}"></div>
+            <div><label>Sous-titre</label><input name="subtitle" value="${(p.subtitle || '').replace(/"/g, '&quot;')}"></div>
+          </div>
+          <div style="margin-bottom:10px;"><label>Description</label><textarea name="description">${p.description || ''}</textarea></div>
+          <div style="margin-bottom:10px;"><label>Specs (virgules)</label><input name="specs" value="${(p.specs || []).join(', ').replace(/"/g, '&quot;')}"></div>
+          <button type="submit" class="btn btn-dark">Enregistrer les modifications</button>
+        </form>
       `;
+
+      const editBox = row.querySelector('[data-edit-form]');
+      row.querySelector('[data-edit]').addEventListener('click', () => editBox.classList.toggle('open'));
+
+      editBox.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const fd = new FormData(editBox);
+        const { error: err } = await supabase.from('products').update({
+          title: fd.get('title').toString().trim(),
+          category: fd.get('category').toString(),
+          badge: fd.get('badge').toString().trim(),
+          subtitle: fd.get('subtitle').toString().trim(),
+          description: fd.get('description').toString().trim(),
+          specs: fd.get('specs').toString().split(',').map(s => s.trim()).filter(Boolean)
+        }).eq('id', p.id);
+        if (err) { listMsg.classList.add('err'); listMsg.textContent = err.message; return; }
+        await loadProducts();
+      });
+
+      row.querySelectorAll('[data-rm-img]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const idx = Number(btn.dataset.rmImg);
+          const next = (p.images || []).filter((_, i) => i !== idx);
+          await supabase.from('products').update({ images: next }).eq('id', p.id);
+          await loadProducts();
+        });
+      });
 
       row.querySelector('[data-add-photo]').addEventListener('change', async (ev) => {
         const files = ev.target.files;
         if (!files.length) return;
         const added = await uploadFiles(files);
-        const nextImages = [...(p.images || []), ...added];
-        await supabase.from('products').update({ images: nextImages }).eq('id', p.id);
-        loadProducts();
+        await supabase.from('products').update({ images: [...(p.images || []), ...added] }).eq('id', p.id);
+        await loadProducts();
       });
 
       row.querySelector('[data-del]').addEventListener('click', async () => {
         if (!confirm(`Supprimer "${p.title}" ?`)) return;
         await supabase.from('products').delete().eq('id', p.id);
-        loadProducts();
+        await loadProducts();
       });
 
       listEl.appendChild(row);
     }
+  }
+
+  async function refreshAll() {
+    await loadCategories();
+    await loadProducts();
   }
 
   const { data: { session } } = await supabase.auth.getSession();
