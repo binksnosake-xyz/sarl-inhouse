@@ -123,8 +123,10 @@
   const SUPABASE_URL = 'https://uwkvffknvcitbekzwwsb.supabase.co';
   const SUPABASE_ANON_KEY = 'sb_publishable_3LiphNEhBTQh1qQESHOV1w_pYzaS4Y5';
   const ALLOWED_USERS = {
-    sofiane: 'sofiane@admin.inhouse.local',
-    amina: 'amina@admin.inhouse.local'
+    sofiane: 'abdelkader.bouaoud@inhouse.dz',
+    'abdelkader.bouaoud@inhouse.dz': 'abdelkader.bouaoud@inhouse.dz',
+    amina: 'amina.bouaoud@inhouse.dz',
+    'amina.bouaoud@inhouse.dz': 'amina.bouaoud@inhouse.dz'
   };
 
   const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -167,7 +169,7 @@
       who.textContent = 'Espace réservé à Sofiane & Amina';
       return;
     }
-    const label = user.email?.startsWith('amina@') ? 'Amina' : 'Sofiane';
+    const label = user.email?.startsWith('amina') ? 'Amina' : 'Sofiane';
     who.textContent = `Connecté : ${label}`;
     loginCard.classList.add('hidden');
     adminApp.classList.remove('hidden');
