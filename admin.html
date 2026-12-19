@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — SARL inHouse</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --red:#F04E45; --dark:#16181B; --card:#FFFFFF; --bg:#F4F5F7; --muted:#5A606A; --border:#E2E6EC; --ok:#15803D; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Plus Jakarta Sans',sans-serif; background:var(--bg); color:var(--dark); padding:20px; }
+    .wrap { max-width:920px; margin:0 auto; }
+    .top { background:var(--dark); color:#fff; padding:18px 22px; border-radius:14px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:20px; }
+    .top h1 { font-family:'Montserrat',sans-serif; font-size:1.15rem; }
+    .top span { color:#FF7B73; font-size:0.85rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px; margin-bottom:20px; box-shadow:0 8px 24px rgba(0,0,0,0.04); }
+    h2 { font-family:'Montserrat',sans-serif; font-size:1.05rem; margin-bottom:14px; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    label { display:block; font-size:0.82rem; font-weight:700; margin-bottom:6px; }
+    input, select, textarea { width:100%; padding:12px 14px; border:1px solid var(--border); border-radius:10px; font-family:inherit; font-size:0.95rem; background:#fff; }
+    textarea { min-height:92px; resize:vertical; }
+    .btn { border:none; border-radius:10px; padding:12px 18px; font-family:'Montserrat',sans-serif; font-weight:700; font-size:0.85rem; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:8px; }
+    .btn-red { background:var(--red); color:#fff; width:100%; padding:14px; font-size:0.95rem; }
+    .btn-dark { background:var(--dark); color:#fff; }
+    .btn-soft { background:#EEF1F4; color:var(--dark); }
+    .btn-danger { background:#FEE2E2; color:#991B1B; }
+    .msg { margin-top:12px; font-size:0.9rem; font-weight:600; color:var(--ok); }
+    .err { color:#B91C1C; }
+    .item { display:flex; gap:14px; align-items:center; justify-content:space-between; border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:12px; flex-wrap:wrap; }
+    .item-left { display:flex; gap:12px; align-items:center; flex:1 1 320px; }
+    .thumbs { display:flex; gap:6px; flex-wrap:wrap; }
+    .thumbs img { width:58px; height:44px; object-fit:cover; border-radius:6px; border:1px solid var(--border); }
+    .item-actions { display:flex; gap:8px; flex-wrap:wrap; }
+    .hidden { display:none; }
+    @media (max-width:640px) { .grid2 { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>SARL inHouse — Gestion Catalogue</h1>
+      <span id="who">Espace réservé à Sofiane & Amina</span>
+    </div>
+    <button id="logoutBtn" class="btn btn-soft hidden" type="button">Déconnexion</button>
+  </div>
+
+  <!-- CONNEXION -->
+  <div class="card" id="loginCard" style="max-width:440px;margin:40px auto;">
+    <h2>Connexion</h2>
+    <form id="loginForm">
+      <div style="margin-bottom:12px;">
+        <label for="username">Username</label>
+        <input id="username" type="text" placeholder="Sofiane ou Amina" required autocomplete="username">
+      </div>
+      <div style="margin-bottom:16px;">
+        <label for="password">Password</label>
+        <input id="password" type="password" placeholder="Mot de passe" required autocomplete="current-password">
+      </div>
+      <button class="btn btn-red" type="submit">Se connecter</button>
+      <div id="loginMsg" class="msg err"></div>
+    </form>
+  </div>
+
+  <!-- APP ADMIN -->
+  <div id="adminApp" class="hidden">
+    <div class="card">
+      <h2>Ajouter un produit ou une photo</h2>
+      <form id="addForm">
+        <div class="grid2" style="margin-bottom:12px;">
+          <div>
+            <label for="category">Rubrique du catalogue</label>
+            <select id="category" required>
+              <option value="parquet">Parquets MyFloor</option>
+              <option value="sols-ext">PVC & Extérieurs</option>
+              <option value="menuiserie">Portes & Escaliers</option>
+              <option value="agencement">Cuisines & Agencement</option>
+              <option value="vitrage">Films Vitrage</option>
+            </select>
+          </div>
+          <div>
+            <label for="badge">Badge (optionnel)</label>
+            <input id="badge" type="text" placeholder="Ex. Nouveau, Stock Dély Ibrahim">
+          </div>
+        </div>
+        <div class="grid2" style="margin-bottom:12px;">
+          <div>
+            <label for="title">Nom du produit *</label>
+            <input id="title" type="text" placeholder="Ex. Parquet Chêne Naturel 10mm" required>
+          </div>
+          <div>
+            <label for="subtitle">Sous-titre / Marque</label>
+            <input id="subtitle" type="text" placeholder="Ex. MyFloor by Swiss Krono">
+          </div>
+        </div>
+        <div style="margin-bottom:12px;">
+          <label for="description">Description</label>
+          <textarea id="description" placeholder="Décris le produit, l'usage, les finitions..."></textarea>
+        </div>
+        <div style="margin-bottom:14px;">
+          <label for="specs">Détails rapides séparés par des virgules (optionnel)</label>
+          <input id="specs" type="text" placeholder="Ex. 10 mm, Clic 5G, Garantie 30 ans">
+        </div>
+        <div style="margin-bottom:16px;">
+          <label for="photos">Photos (1 ou plusieurs)</label>
+          <input id="photos" type="file" accept="image/*" multiple>
+        </div>
+        <button id="publishBtn" class="btn btn-red" type="submit">Publier sur le site</button>
+        <div id="addMsg" class="msg"></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Produits actuellement sur le site</h2>
+      <div id="list"></div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+  const SUPABASE_URL = 'https://uwkvffknvcitbekzwwsb.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_3LiphNEhBTQh1qQESHOV1w_pYzaS4Y5';
+  const ALLOWED_USERS = {
+    sofiane: 'sofiane@admin.inhouse.local',
+    amina: 'amina@admin.inhouse.local'
+  };
+
+  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  const loginCard = document.getElementById('loginCard');
+  const adminApp = document.getElementById('adminApp');
+  const who = document.getElementById('who');
+  const logoutBtn = document.getElementById('logoutBtn');
+  const listEl = document.getElementById('list');
+  const addMsg = document.getElementById('addMsg');
+
+  async function compressImage(file, maxW = 1400, quality = 0.82) {
+    const bmp = await createImageBitmap(file);
+    const scale = Math.min(1, maxW / bmp.width);
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(bmp.width * scale);
+    canvas.height = Math.round(bmp.height * scale);
+    canvas.getContext('2d').drawImage(bmp, 0, 0, canvas.width, canvas.height);
+    return new Promise(res => canvas.toBlob(b => res(b), 'image/jpeg', quality));
+  }
+
+  async function uploadFiles(files) {
+    const urls = [];
+    for (const f of files) {
+      const blob = await compressImage(f);
+      const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+      const { error } = await supabase.storage.from('products-images').upload(path, blob, { contentType: 'image/jpeg' });
+      if (error) throw error;
+      const { data } = supabase.storage.from('products-images').getPublicUrl(path);
+      urls.push(data.publicUrl);
+    }
+    return urls;
+  }
+
+  function showSession(user) {
+    if (!user) {
+      loginCard.classList.remove('hidden');
+      adminApp.classList.add('hidden');
+      logoutBtn.classList.add('hidden');
+      who.textContent = 'Espace réservé à Sofiane & Amina';
+      return;
+    }
+    const label = user.email?.startsWith('amina@') ? 'Amina' : 'Sofiane';
+    who.textContent = `Connecté : ${label}`;
+    loginCard.classList.add('hidden');
+    adminApp.classList.remove('hidden');
+    logoutBtn.classList.remove('hidden');
+    loadProducts();
+  }
+
+  document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const u = document.getElementById('username').value.trim().toLowerCase();
+    const p = document.getElementById('password').value;
+    const loginMsg = document.getElementById('loginMsg');
+    loginMsg.textContent = '';
+
+    const email = ALLOWED_USERS[u];
+    if (!email) {
+      loginMsg.textContent = 'Utilisateur inconnu (Sofiane ou Amina).';
+      return;
+    }
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password: p });
+    if (error) {
+      loginMsg.textContent = 'Identifiants incorrects.';
+      return;
+    }
+    showSession(data.user);
+  });
+
+  logoutBtn.addEventListener('click', async () => {
+    await supabase.auth.signOut();
+    showSession(null);
+  });
+
+  document.getElementById('addForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('publishBtn');
+    btn.disabled = true;
+    addMsg.classList.remove('err');
+    addMsg.textContent = 'Publication en cours...';
+
+    try {
+      const files = document.getElementById('photos').files;
+      const images = files.length ? await uploadFiles(files) : ['images/atlas_oak.jpg'];
+      const title = document.getElementById('title').value.trim();
+      const category = document.getElementById('category').value;
+      const badge = document.getElementById('badge').value.trim() || 'Nouveau';
+      const subtitle = document.getElementById('subtitle').value.trim() || 'SARL inHouse';
+      const description = document.getElementById('description').value.trim();
+      const specs = document.getElementById('specs').value.split(',').map(s => s.trim()).filter(Boolean);
+      const whatsapp_text = `Bonjour SARL inHouse, je souhaite un devis pour ${title}.`;
+
+      const { error } = await supabase.from('products').insert({
+        category, badge, subtitle, title, description, specs, images, whatsapp_text, sort_order: 10
+      });
+      if (error) throw error;
+
+      e.target.reset();
+      addMsg.textContent = 'Produit publié sur le site.';
+      await loadProducts();
+    } catch (err) {
+      addMsg.classList.add('err');
+      addMsg.textContent = 'Erreur : ' + err.message;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  async function loadProducts() {
+    const { data, error } = await supabase.from('products').select('*').order('sort_order', { ascending: true }).order('created_at', { ascending: false });
+    if (error) { listEl.textContent = error.message; return; }
+    listEl.innerHTML = '';
+
+    for (const p of data) {
+      const row = document.createElement('div');
+      row.className = 'item';
+      row.innerHTML = `
+        <div class="item-left">
+          <div class="thumbs">${(p.images || []).map(src => `<img src="${src}" alt="">`).join('')}</div>
+          <div>
+            <strong>${p.title}</strong>
+            <div style="font-size:0.82rem;color:#5A606A;">${p.category} • ${p.description || ''}</div>
+          </div>
+        </div>
+        <div class="item-actions">
+          <label class="btn btn-soft" style="margin:0;cursor:pointer;">
+            + Photo
+            <input type="file" accept="image/*" multiple style="display:none;" data-add-photo="${p.id}">
+          </label>
+          <button type="button" class="btn btn-danger" data-del="${p.id}">Supprimer</button>
+        </div>
+      `;
+
+      row.querySelector('[data-add-photo]').addEventListener('change', async (ev) => {
+        const files = ev.target.files;
+        if (!files.length) return;
+        const added = await uploadFiles(files);
+        const nextImages = [...(p.images || []), ...added];
+        await supabase.from('products').update({ images: nextImages }).eq('id', p.id);
+        loadProducts();
+      });
+
+      row.querySelector('[data-del]').addEventListener('click', async () => {
+        if (!confirm(`Supprimer "${p.title}" ?`)) return;
+        await supabase.from('products').delete().eq('id', p.id);
+        loadProducts();
+      });
+
+      listEl.appendChild(row);
+    }
+  }
+
+  const { data: { session } } = await supabase.auth.getSession();
+  showSession(session?.user || null);
+</script>
+</body>
+</html>
