@@ -64,9 +64,9 @@
       z-index:1200; pointer-events:none; transition:width 0.08s linear;
     }
 
-    /* Animations de révélation */
+    /* Révélation au défilement */
     .reveal {
-      opacity:0; transform:translateY(26px);
+      opacity:0; transform:translateY(28px);
       transition:opacity 0.72s var(--ease-fluid), transform 0.72s var(--ease-fluid);
     }
     .reveal.is-visible { opacity:1; transform:translateY(0); }
@@ -81,7 +81,7 @@
     .topbar-links { display:flex; gap:20px; align-items:center; }
     .topbar-links a:hover { color:#FF8B84; }
 
-    /* Header */
+    /* Header & Logo */
     header {
       position:sticky; top:0; z-index:1000;
       background:rgba(22,24,27,0.92); backdrop-filter:blur(16px);
@@ -89,17 +89,26 @@
       transition:box-shadow 0.3s var(--ease-fluid), background 0.3s var(--ease-fluid);
     }
     header.scrolled { background:rgba(16,18,21,0.98); box-shadow:0 10px 30px rgba(0,0,0,0.28); }
-    .nav-inner { display:flex; justify-content:space-between; align-items:center; height:86px; gap:16px; }
-    .brand-link { display:inline-flex; align-items:center; gap:12px; }
-    .brand-logo-img { height:52px; width:auto; object-fit:contain; }
+    .nav-inner { display:flex; justify-content:space-between; align-items:center; min-height:88px; gap:18px; padding:10px 0; }
+
+    .brand-link {
+      display:inline-flex; align-items:center; gap:12px; flex-shrink:0;
+      padding:4px 0;
+    }
+    .brand-logo-img {
+      height:60px; width:auto; max-width:260px;
+      object-fit:contain; border-radius:6px;
+      transition:transform 0.25s var(--ease-fluid);
+    }
+    .brand-link:hover .brand-logo-img { transform:scale(1.02); }
     .brand-fallback { display:none; align-items:center; }
     .brand-link.no-img .brand-logo-img { display:none; }
     .brand-link.no-img .brand-fallback { display:inline-flex; }
-    .inhouse-svg-logo { height:50px; width:auto; }
+    .inhouse-svg-logo { height:56px; width:auto; }
 
     nav ul { display:flex; list-style:none; gap:30px; align-items:center; }
     nav a {
-      font-size:0.88rem; font-weight:600; color:rgba(255,255,255,0.88);
+      font-size:0.89rem; font-weight:600; color:rgba(255,255,255,0.9);
       position:relative; padding:6px 0; transition:color 0.25s ease;
     }
     nav a::after {
@@ -130,7 +139,7 @@
 
     /* Hero */
     .hero {
-      padding:72px 0 88px;
+      padding:78px 0 92px;
       background:
         radial-gradient(circle at 85% 15%,rgba(240,78,69,0.18) 0%,transparent 42%),
         radial-gradient(circle at 18% 80%,rgba(255,255,255,0.05) 0%,transparent 45%),
@@ -147,14 +156,14 @@
     }
     .hero h1 { font-size:clamp(2.05rem,3.9vw,3.35rem); margin-bottom:20px; letter-spacing:-0.02em; }
     .hero h1 span { color:var(--inhouse-red); }
-    .hero p { color:rgba(248,249,250,0.8); max-width:570px; margin-bottom:30px; font-size:1.02rem; }
+    .hero p { color:rgba(248,249,250,0.82); max-width:590px; margin-bottom:30px; font-size:1.03rem; }
     .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:36px; }
     .hero-specs {
       display:grid; grid-template-columns:repeat(3,1fr); gap:18px;
       padding-top:24px; border-top:1px solid var(--border-dark);
     }
     .hero-spec-item strong { display:block; font-family:'Montserrat',sans-serif; font-size:1.3rem; color:var(--inhouse-red); font-weight:800; }
-    .hero-spec-item span { font-size:0.84rem; color:rgba(248,249,250,0.72); }
+    .hero-spec-item span { font-size:0.84rem; color:rgba(248,249,250,0.74); }
 
     .maps-hero-box {
       background:#22252A; border:1px solid rgba(255,255,255,0.14);
@@ -169,18 +178,18 @@
       font-size:0.72rem; font-weight:700; text-transform:uppercase;
       color:#fff; background:var(--inhouse-red); padding:5px 11px; border-radius:4px;
     }
-    .maps-frame-wrap { width:100%; height:290px; background:#141619; }
+    .maps-frame-wrap { width:100%; height:295px; background:#141619; }
     .maps-frame-wrap iframe { width:100%; height:100%; border:0; }
     .maps-box-footer {
       padding:18px 22px; background:#1B1D21;
       display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;
     }
     .maps-address strong { display:block; font-size:0.9rem; color:#fff; }
-    .maps-address span { font-size:0.8rem; color:rgba(248,249,250,0.7); }
+    .maps-address span { font-size:0.8rem; color:rgba(248,249,250,0.72); }
 
     /* Catalogue */
-    .section { padding:88px 0; }
-    .section-header { text-align:center; max-width:740px; margin:0 auto 48px; }
+    .section { padding:92px 0; }
+    .section-header { text-align:center; max-width:760px; margin:0 auto 50px; }
     .section-eyebrow {
       font-family:'Montserrat',sans-serif; font-size:0.76rem; font-weight:700;
       letter-spacing:0.14em; text-transform:uppercase; color:var(--inhouse-red);
@@ -189,7 +198,7 @@
     .section-header h2 { font-size:clamp(1.85rem,3.2vw,2.6rem); margin-bottom:12px; }
     .section-header p { color:var(--text-muted); }
 
-    .tabs-nav { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-bottom:42px; }
+    .tabs-nav { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-bottom:44px; }
     .tab-btn {
       padding:10px 18px; border-radius:50px; border:1px solid var(--border-light);
       background:var(--bg-white); color:var(--text-dark);
@@ -242,39 +251,43 @@
     }
     .card-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
 
-    /* Section Contact complète */
+    /* Section Contact complète & détaillée */
     .contact-section {
-      padding:88px 0;
+      padding:92px 0;
       background:linear-gradient(180deg,#181A1F 0%,#101215 100%);
       color:#fff;
     }
-    .contact-grid { display:grid; grid-template-columns:1fr 1.05fr; gap:34px; align-items:stretch; }
+    .contact-grid { display:grid; grid-template-columns:1.05fr 0.95fr; gap:34px; align-items:stretch; }
     .contact-card {
       background:rgba(255,255,255,0.04); border:1px solid var(--border-dark);
-      border-radius:var(--radius-lg); padding:32px;
+      border-radius:var(--radius-lg); padding:34px;
       display:flex; flex-direction:column; gap:20px;
     }
-    .contact-info-list { display:grid; gap:16px; }
-    .contact-item {
-      display:flex; gap:14px; align-items:flex-start;
-      padding:14px 16px; border-radius:var(--radius-md);
-      background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07);
+    .contact-channels { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .channel-box {
+      padding:16px; border-radius:var(--radius-md);
+      background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08);
     }
-    .contact-item strong { display:block; font-size:0.88rem; color:#fff; }
-    .contact-item span, .contact-item a { font-size:0.86rem; color:rgba(248,249,250,0.78); }
-    .contact-item a:hover { color:#FF8B84; }
+    .channel-box strong { display:block; font-size:0.84rem; color:#FF8B84; margin-bottom:4px; text-transform:uppercase; letter-spacing:0.05em; }
+    .channel-box a, .channel-box span { font-size:0.92rem; color:#fff; font-weight:600; }
+    .contact-map-embed {
+      width:100%; height:220px; border-radius:var(--radius-md); overflow:hidden;
+      border:1px solid rgba(255,255,255,0.1);
+    }
+    .contact-map-embed iframe { width:100%; height:100%; border:0; }
 
+    .form-row-2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
     .form-group { margin-bottom:14px; }
-    .form-group label { display:block; font-size:0.8rem; font-weight:700; margin-bottom:6px; color:rgba(248,249,250,0.88); }
+    .form-group label { display:block; font-size:0.8rem; font-weight:700; margin-bottom:6px; color:rgba(248,249,250,0.9); }
     .form-group input, .form-group select, .form-group textarea {
       width:100%; padding:12px 14px; border-radius:var(--radius-sm);
       border:1px solid rgba(255,255,255,0.16); background:#131519; color:#fff;
       font-family:inherit; font-size:0.92rem;
     }
-    .form-group textarea { min-height:110px; resize:vertical; }
+    .form-group textarea { min-height:118px; resize:vertical; }
     .form-status { margin-top:10px; font-size:0.86rem; color:#86EFAC; min-height:22px; }
 
-    footer { background:#0B0C0E; color:rgba(248,249,250,0.72); padding:32px 0; font-size:0.84rem; border-top:1px solid var(--border-dark); }
+    footer { background:#0B0C0E; color:rgba(248,249,250,0.74); padding:34px 0; font-size:0.84rem; border-top:1px solid var(--border-dark); }
     .wa-float {
       position:fixed; bottom:22px; right:22px; z-index:999;
       background:var(--whatsapp); color:#0E1012; padding:13px 20px; border-radius:50px;
@@ -289,11 +302,11 @@
     }
     @media (max-width:768px) {
       .topbar, .nav-cta .btn-red { display:none; }
-      .hero-grid, .catalog-grid { grid-template-columns:1fr; }
+      .hero-grid, .catalog-grid, .contact-channels, .form-row-2 { grid-template-columns:1fr; }
       .hero-specs { grid-template-columns:1fr; }
       .mobile-toggle { display:block; }
       nav {
-        display:none; position:absolute; top:86px; left:0; right:0;
+        display:none; position:absolute; top:88px; left:0; right:0;
         background:#16181B; border-bottom:1px solid var(--border-dark); padding:18px 24px;
       }
       nav.open { display:block; }
@@ -318,10 +331,10 @@
     <div class="container nav-inner">
       <a href="#" class="brand-link" id="brandLink" aria-label="SARL inHouse">
         <img
-          src="images/logo_sarl_inhouse.png"
+          src="./images/logo_sarl_inhouse.png"
           alt="SARL inHouse — Happiness at Home"
           class="brand-logo-img"
-          onerror="document.getElementById('brandLink').classList.add('no-img');"
+          id="brandLogoImg"
         >
         <span class="brand-fallback">
           <svg class="inhouse-svg-logo" viewBox="0 0 360 125" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -335,7 +348,7 @@
       <nav id="mainNav">
         <ul>
           <li><a href="#catalogue">Catalogue</a></li>
-          <li><a href="#contact">Contact & Devis</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
 
@@ -405,58 +418,61 @@
   <section class="contact-section" id="contact">
     <div class="container">
       <div class="section-header reveal">
-        <span class="section-eyebrow">Contact & Devis</span>
-        <h2 style="color:#fff;">Visitez notre showroom ou demandez un devis</h2>
-        <p style="color:rgba(248,249,250,0.75);">Notre équipe à Dély Ibrahim vous accompagne pour vos métrés, choix d'essences et chiffrages.</p>
+        <span class="section-eyebrow">Contact Showroom</span>
+        <h2 style="color:#fff;">Contactez SARL inHouse à Dély Ibrahim</h2>
+        <p style="color:rgba(248,249,250,0.76);">Informations directes, accès Google Maps, horaires d'ouverture et envoi de demande de devis.</p>
       </div>
 
       <div class="contact-grid">
         <div class="contact-card reveal">
-          <div class="contact-info-list">
-            <div class="contact-item">
-              <div>
-                <strong>Adresse du showroom</strong>
-                <span>Route nationale 36, n° 08, Dély Ibrahim, Alger, Algérie</span>
-              </div>
+          <div class="contact-channels">
+            <div class="channel-box">
+              <strong>Téléphone</strong>
+              <a href="tel:+213550018045">+213 550 01 80 45</a>
             </div>
-            <div class="contact-item">
-              <div>
-                <strong>Téléphone & WhatsApp</strong>
-                <a href="tel:+213550018045">+213 550 01 80 45</a>
-              </div>
+            <div class="channel-box">
+              <strong>WhatsApp Direct</strong>
+              <a href="https://wa.me/213550018045" target="_blank" rel="noopener noreferrer">Écrire maintenant</a>
             </div>
-            <div class="contact-item">
-              <div>
-                <strong>E-mail</strong>
-                <a href="mailto:contact@inhouse.dz">contact@inhouse.dz</a>
-              </div>
+            <div class="channel-box">
+              <strong>E-mail</strong>
+              <a href="mailto:contact@inhouse.dz">contact@inhouse.dz</a>
             </div>
-            <div class="contact-item">
-              <div>
-                <strong>Horaires d'ouverture</strong>
-                <span>Samedi – Jeudi : 08h30 – 17h30 (réception sur rendez-vous possible)</span>
-              </div>
+            <div class="channel-box">
+              <strong>Horaires</strong>
+              <span>Sam–Jeu : 08h30 – 17h30</span>
             </div>
           </div>
 
-          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;">
+          <div class="channel-box">
+            <strong>Adresse exacte</strong>
+            <span>Route nationale 36, n° 08, Dély Ibrahim, Alger, Algérie</span>
+          </div>
+
+          <div class="contact-map-embed">
+            <iframe title="Plan d'accès SARL inHouse" src="https://maps.google.com/maps?q=SARL%20inHouse%20Route%20nationale%2036%20Dely%20Ibrahim%20Alger&t=&z=16&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
             <a href="https://maps.app.goo.gl/UhCasABmyhRdWrfV6?g_st=ic" target="_blank" rel="noopener noreferrer" class="btn btn-red">Itinéraire Google Maps</a>
-            <a href="https://wa.me/213550018045" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Discuter sur WhatsApp</a>
+            <a href="tel:+213550018045" class="btn btn-outline-light">Appeler le showroom</a>
           </div>
         </div>
 
         <form class="contact-card reveal" id="quoteForm">
-          <h3 style="color:#fff;font-size:1.25rem;">Demande de devis rapide</h3>
-          <div class="form-group">
-            <label for="clientName">Nom complet / Société</label>
-            <input id="clientName" type="text" placeholder="Ex. Karim Benali — Cabinet d'architecture" required>
+          <h3 style="color:#fff;font-size:1.25rem;">Envoyer une demande de devis</h3>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="clientName">Nom / Société</label>
+              <input id="clientName" type="text" placeholder="Votre nom ou cabinet" required>
+            </div>
+            <div class="form-group">
+              <label for="clientPhone">Téléphone</label>
+              <input id="clientPhone" type="tel" placeholder="0550 00 00 00" required>
+            </div>
           </div>
           <div class="form-group">
-            <label for="clientPhone">Téléphone</label>
-            <input id="clientPhone" type="tel" placeholder="Ex. 0550 00 00 00" required>
-          </div>
-          <div class="form-group">
-            <label for="clientNeed">Besoin principal</label>
+            <label for="clientNeed">Gamme / Prestation</label>
             <select id="clientNeed">
               <option value="Parquet MyFloor">Parquet MyFloor by Swiss Krono</option>
               <option value="Gerflor / PVC">Revêtement PVC Gerflor</option>
@@ -467,10 +483,10 @@
             </select>
           </div>
           <div class="form-group">
-            <label for="clientMsg">Surface approximative & détails</label>
-            <textarea id="clientMsg" placeholder="Ex. 120 m² en chêne naturel, livraison Alger..."></textarea>
+            <label for="clientMsg">Message & surface (m²)</label>
+            <textarea id="clientMsg" placeholder="Précisez la surface, la référence souhaitée ou la wilaya..."></textarea>
           </div>
-          <button type="submit" class="btn btn-whatsapp" style="width:100%;padding:14px;">Envoyer la demande sur WhatsApp</button>
+          <button type="submit" class="btn btn-whatsapp" style="width:100%;padding:14px;">Envoyer sur WhatsApp</button>
           <div class="form-status" id="formStatus"></div>
         </form>
       </div>
@@ -494,13 +510,27 @@
     const grid = document.getElementById('catalogGrid');
 
     const FALLBACK_PRODUCTS = [
-      { category:'parquet', badge:'Exclusivité Algérie', subtitle:'MyFloor by Swiss Krono', title:'Collections Cottage, Chalet & Atlas Oak', description:'Parquets stratifiés haut de gamme fabriqués en Allemagne (réf. MV 865, MV 807, Atlas Oak...).', specs:['8/10/12 mm','AC5/32-33','Clic 5G'], images:['images/atlas_oak.jpg'], whatsapp_text:'Bonjour SARL inHouse, devis MyFloor.' },
-      { category:'sols-ext', badge:'Exclusivité Showroom', subtitle:'Revêtements Souples', title:'Parquet PVC Auto-Adhésif Gerflor®', description:'Lames PVC décor bois avec pose auto-adhésive rapide.', specs:['Gerflor®','Auto-adhésif'], images:['images/parquet_pvc_gerflor.jpg','images/Auto-Adh_sif_Gerflor_1.jpeg','images/Auto-Adh_sif_Gerflor_2.jpeg'], whatsapp_text:'Bonjour SARL inHouse, devis Gerflor.' },
-      { category:'sols-ext', badge:'Terrasse & Piscine', subtitle:'Aménagement Extérieur', title:'Parquet Composite & Dalles Bois Extérieures', description:'Terrasses, balcons et contours de piscine.', specs:['Composite','Sapelli'], images:['images/Parquet_Composite_Dalles_Bois_Ext_rieures.png'], whatsapp_text:'Bonjour SARL inHouse, devis extérieur.' },
-      { category:'menuiserie', badge:'Bois Massif', subtitle:'Menuiserie Architecture', title:'Portes Sapelli & Habillage d\'Escaliers', description:'Portes pivotantes et marches sur mesure.', specs:['Sapelli','Pivot'], images:['images/porte_sapelli.png','images/Habillage_d_Escaliers.png'], whatsapp_text:'Bonjour SARL inHouse, devis menuiserie.' },
-      { category:'agencement', badge:'Sur Mesure', subtitle:'Agencement Intérieur', title:'Cuisines, Dressings, Vasques Corian & Boutiques', description:'Cuisines Egger/chêne, ferrures Blum et agencement.', specs:['Egger','Blum','Corian'], images:['images/Cuisines_Dressings_Vasques_Corian_Boutiques1.png'], whatsapp_text:'Bonjour SARL inHouse, devis agencement.' },
-      { category:'vitrage', badge:'Origine USA', subtitle:'Protection Solaire', title:'Film Anti-Chaleur & Anti-UV Chrome 285 XC', description:'Réduit la chaleur et protège des UV.', specs:['90% solaire','99% UV'], images:['images/Film_Anti-Chaleur_Anti-UV_Chrome_285_XC.png'], whatsapp_text:'Bonjour SARL inHouse, devis film.' }
+      { category:'parquet', badge:'Exclusivité Algérie', subtitle:'MyFloor by Swiss Krono', title:'Collections Cottage, Chalet & Atlas Oak', description:'Parquets stratifiés haut de gamme fabriqués en Allemagne (réf. MV 865, MV 807, Atlas Oak...).', specs:['8/10/12 mm','AC5/32-33','Clic 5G'], images:['./images/atlas_oak.jpg'], whatsapp_text:'Bonjour SARL inHouse, devis MyFloor.' },
+      { category:'sols-ext', badge:'Exclusivité Showroom', subtitle:'Revêtements Souples', title:'Parquet PVC Auto-Adhésif Gerflor®', description:'Lames PVC décor bois avec pose auto-adhésive rapide.', specs:['Gerflor®','Auto-adhésif'], images:['./images/parquet_pvc_gerflor.jpg','./images/Auto-Adh_sif_Gerflor_1.jpeg','./images/Auto-Adh_sif_Gerflor_2.jpeg'], whatsapp_text:'Bonjour SARL inHouse, devis Gerflor.' },
+      { category:'sols-ext', badge:'Terrasse & Piscine', subtitle:'Aménagement Extérieur', title:'Parquet Composite & Dalles Bois Extérieures', description:'Terrasses, balcons et contours de piscine.', specs:['Composite','Sapelli'], images:['./images/Parquet_Composite_Dalles_Bois_Ext_rieures.png'], whatsapp_text:'Bonjour SARL inHouse, devis extérieur.' },
+      { category:'menuiserie', badge:'Bois Massif', subtitle:'Menuiserie Architecture', title:'Portes Sapelli & Habillage d\'Escaliers', description:'Portes pivotantes et marches sur mesure.', specs:['Sapelli','Pivot'], images:['./images/porte_sapelli.png','./images/Habillage_d_Escaliers.png'], whatsapp_text:'Bonjour SARL inHouse, devis menuiserie.' },
+      { category:'agencement', badge:'Sur Mesure', subtitle:'Agencement Intérieur', title:'Cuisines, Dressings, Vasques Corian & Boutiques', description:'Cuisines Egger/chêne, ferrures Blum et agencement.', specs:['Egger','Blum','Corian'], images:['./images/Cuisines_Dressings_Vasques_Corian_Boutiques1.png'], whatsapp_text:'Bonjour SARL inHouse, devis agencement.' },
+      { category:'vitrage', badge:'Origine USA', subtitle:'Protection Solaire', title:'Film Anti-Chaleur & Anti-UV Chrome 285 XC', description:'Réduit la chaleur et protège des UV.', specs:['90% solaire','99% UV'], images:['./images/Film_Anti-Chaleur_Anti-UV_Chrome_285_XC.png'], whatsapp_text:'Bonjour SARL inHouse, devis film.' }
     ];
+
+    /* Vérification robuste du logo image (avec repli automatique si absent) */
+    const brandLink = document.getElementById('brandLink');
+    const brandLogoImg = document.getElementById('brandLogoImg');
+    const logoCandidates = ['./images/logo_sarl_inhouse.png', 'images/logo_sarl_inhouse.png', '/images/logo_sarl_inhouse.png'];
+    let logoIdx = 0;
+    brandLogoImg.addEventListener('error', () => {
+      logoIdx += 1;
+      if (logoIdx < logoCandidates.length) {
+        brandLogoImg.src = logoCandidates[logoIdx];
+      } else {
+        brandLink.classList.add('no-img');
+      }
+    });
 
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -516,7 +546,7 @@
     function renderProducts(items) {
       grid.innerHTML = '';
       items.forEach((p, i) => {
-        const imgs = (p.images && p.images.length) ? p.images : ['images/atlas_oak.jpg'];
+        const imgs = (p.images && p.images.length) ? p.images : ['./images/atlas_oak.jpg'];
         const imgId = `prod-img-${i}`;
         const thumbs = imgs.length > 1
           ? `<div class="img-thumbs">${imgs.map((src, idx) => `<button type="button" class="thumb-dot ${idx === 0 ? 'active' : ''}" data-target="${imgId}" data-src="${src}"><img src="${src}" alt=""></button>`).join('')}</div>`
