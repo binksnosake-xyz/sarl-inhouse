@@ -19,85 +19,286 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --inhouse-red:#F04E45; --inhouse-red-hover:#D93B32; --inhouse-dark:#16181B; --inhouse-anthracite:#22252A;
-      --bg-light:#F7F8FA; --bg-white:#FFFFFF; --text-dark:#16181B; --text-muted:#5A606A; --text-light:#F8F9FA;
-      --border-light:rgba(22,24,27,0.09); --border-dark:rgba(255,255,255,0.12); --whatsapp:#25D366; --whatsapp-dark:#1EBE5D;
-      --shadow-card:0 12px 32px rgba(22,24,27,0.07); --shadow-card-hover:0 22px 44px rgba(22,24,27,0.13); --shadow-dark:0 20px 45px rgba(0,0,0,0.35);
-      --radius-sm:6px; --radius-md:12px; --radius-lg:18px; --ease-fluid:cubic-bezier(0.22,1,0.36,1);
+      --inhouse-red:#F04E45;
+      --inhouse-red-hover:#D93B32;
+      --inhouse-dark:#16181B;
+      --inhouse-anthracite:#22252A;
+      --bg-light:#F7F8FA;
+      --bg-white:#FFFFFF;
+      --text-dark:#16181B;
+      --text-muted:#5A606A;
+      --text-light:#F8F9FA;
+      --border-light:rgba(22,24,27,0.09);
+      --border-dark:rgba(255,255,255,0.12);
+      --whatsapp:#25D366;
+      --whatsapp-dark:#1EBE5D;
+      --shadow-card:0 12px 32px rgba(22,24,27,0.07);
+      --shadow-card-hover:0 24px 48px rgba(22,24,27,0.15);
+      --shadow-dark:0 20px 45px rgba(0,0,0,0.35);
+      --radius-sm:8px;
+      --radius-md:14px;
+      --radius-lg:20px;
+      --ease-fluid:cubic-bezier(0.22,1,0.36,1);
     }
+
     * { margin:0; padding:0; box-sizing:border-box; }
     html, body { max-width:100%; overflow-x:clip; scroll-behavior:smooth; }
-    body { font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif; background:var(--bg-light); color:var(--text-dark); line-height:1.6; }
+    body {
+      font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+      background:var(--bg-light);
+      color:var(--text-dark);
+      line-height:1.65;
+    }
     h1, h2, h3, h4, .heading-font { font-family:'Montserrat',sans-serif; font-weight:700; line-height:1.18; }
     a { text-decoration:none; color:inherit; }
     img { max-width:100%; display:block; }
     .container { width:100%; max-width:1280px; margin:0 auto; padding:0 24px; }
-    .scroll-progress { position:fixed; top:0; left:0; height:3px; width:0%; background:linear-gradient(90deg,var(--inhouse-red) 0%,#FF7B73 100%); z-index:1200; pointer-events:none; }
-    .reveal { opacity:0; transform:translateY(24px); transition:opacity 0.7s var(--ease-fluid), transform 0.7s var(--ease-fluid); }
+
+    /* Barre de progression */
+    .scroll-progress {
+      position:fixed; top:0; left:0; height:3px; width:0%;
+      background:linear-gradient(90deg,var(--inhouse-red) 0%,#FF8B84 100%);
+      z-index:1200; pointer-events:none; transition:width 0.08s linear;
+    }
+
+    /* Animations de révélation */
+    .reveal {
+      opacity:0; transform:translateY(26px);
+      transition:opacity 0.72s var(--ease-fluid), transform 0.72s var(--ease-fluid);
+    }
     .reveal.is-visible { opacity:1; transform:translateY(0); }
-    .topbar { background:#0E1012; color:var(--text-light); font-size:0.78rem; padding:9px 0; border-bottom:1px solid var(--border-dark); }
+
+    /* Topbar */
+    .topbar {
+      background:#0E1012; color:var(--text-light); font-size:0.78rem;
+      padding:9px 0; border-bottom:1px solid var(--border-dark);
+    }
     .topbar-inner { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
     .topbar span strong { color:var(--inhouse-red); }
     .topbar-links { display:flex; gap:20px; align-items:center; }
-    header { position:sticky; top:0; z-index:1000; background:rgba(22,24,27,0.94); backdrop-filter:blur(14px); border-bottom:1px solid var(--border-dark); color:#fff; }
-    .nav-inner { display:flex; justify-content:space-between; align-items:center; height:86px; gap:12px; }
-    .inhouse-svg-logo { height:54px; width:auto; display:block; }
-    nav ul { display:flex; list-style:none; gap:28px; align-items:center; }
-    nav a { font-size:0.88rem; font-weight:600; color:rgba(255,255,255,0.88); white-space:nowrap; }
+    .topbar-links a:hover { color:#FF8B84; }
+
+    /* Header */
+    header {
+      position:sticky; top:0; z-index:1000;
+      background:rgba(22,24,27,0.92); backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--border-dark); color:#fff;
+      transition:box-shadow 0.3s var(--ease-fluid), background 0.3s var(--ease-fluid);
+    }
+    header.scrolled { background:rgba(16,18,21,0.98); box-shadow:0 10px 30px rgba(0,0,0,0.28); }
+    .nav-inner { display:flex; justify-content:space-between; align-items:center; height:86px; gap:16px; }
+    .brand-link { display:inline-flex; align-items:center; gap:12px; }
+    .brand-logo-img { height:52px; width:auto; object-fit:contain; }
+    .brand-fallback { display:none; align-items:center; }
+    .brand-link.no-img .brand-logo-img { display:none; }
+    .brand-link.no-img .brand-fallback { display:inline-flex; }
+    .inhouse-svg-logo { height:50px; width:auto; }
+
+    nav ul { display:flex; list-style:none; gap:30px; align-items:center; }
+    nav a {
+      font-size:0.88rem; font-weight:600; color:rgba(255,255,255,0.88);
+      position:relative; padding:6px 0; transition:color 0.25s ease;
+    }
+    nav a::after {
+      content:''; position:absolute; left:0; bottom:0; width:0; height:2px;
+      background:var(--inhouse-red); transition:width 0.3s var(--ease-fluid);
+    }
+    nav a:hover { color:#fff; }
+    nav a:hover::after { width:100%; }
+
     .nav-cta { display:flex; align-items:center; gap:10px; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 22px; border-radius:var(--radius-sm); font-family:'Montserrat',sans-serif; font-size:0.82rem; font-weight:700; cursor:pointer; border:none; white-space:nowrap; }
-    .btn-red { background:var(--inhouse-red); color:#fff; }
-    .btn-whatsapp { background:var(--whatsapp); color:#0E1012; }
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      padding:12px 20px; border-radius:var(--radius-sm);
+      font-family:'Montserrat',sans-serif; font-size:0.8rem; font-weight:700;
+      cursor:pointer; border:none; white-space:nowrap;
+      transition:transform 0.25s var(--ease-fluid), box-shadow 0.25s var(--ease-fluid), background 0.25s ease;
+    }
+    .btn:hover { transform:translateY(-2px); }
+    .btn-red { background:var(--inhouse-red); color:#fff; box-shadow:0 8px 20px rgba(240,78,69,0.28); }
+    .btn-red:hover { background:var(--inhouse-red-hover); }
+    .btn-whatsapp { background:var(--whatsapp); color:#0E1012; box-shadow:0 8px 20px rgba(37,211,102,0.22); }
+    .btn-whatsapp:hover { background:var(--whatsapp-dark); }
     .btn-dark { background:var(--inhouse-dark); color:#fff; }
-    .btn-outline-light { background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.3); }
-    .mobile-toggle { display:none; background:none; border:none; font-size:1.6rem; color:#fff; }
-    .hero { padding:64px 0 80px; background:radial-gradient(circle at 82% 18%,#2E333B 0%,#16181B 68%); color:#fff; }
-    .hero-grid { display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:center; }
-    .hero-badge { display:inline-flex; background:rgba(240,78,69,0.16); border:1px solid rgba(240,78,69,0.4); color:#FF7B73; padding:7px 14px; border-radius:50px; font-size:0.75rem; font-weight:700; text-transform:uppercase; margin-bottom:20px; }
-    .hero h1 { font-size:clamp(2rem,3.8vw,3.25rem); margin-bottom:20px; }
+    .btn-dark:hover { background:#2D323A; }
+    .btn-outline-light { background:rgba(255,255,255,0.04); color:#fff; border:1px solid rgba(255,255,255,0.28); }
+    .btn-outline-light:hover { border-color:#fff; background:rgba(255,255,255,0.1); }
+    .mobile-toggle { display:none; background:none; border:none; font-size:1.6rem; color:#fff; cursor:pointer; }
+
+    /* Hero */
+    .hero {
+      padding:72px 0 88px;
+      background:
+        radial-gradient(circle at 85% 15%,rgba(240,78,69,0.18) 0%,transparent 42%),
+        radial-gradient(circle at 18% 80%,rgba(255,255,255,0.05) 0%,transparent 45%),
+        linear-gradient(155deg,#1D2025 0%,#121417 100%);
+      color:#fff;
+    }
+    .hero-grid { display:grid; grid-template-columns:1.12fr 0.88fr; gap:48px; align-items:center; }
+    .hero-badge {
+      display:inline-flex; align-items:center; gap:8px;
+      background:rgba(240,78,69,0.16); border:1px solid rgba(240,78,69,0.42);
+      color:#FF8B84; padding:7px 14px; border-radius:50px;
+      font-size:0.74rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase;
+      margin-bottom:20px;
+    }
+    .hero h1 { font-size:clamp(2.05rem,3.9vw,3.35rem); margin-bottom:20px; letter-spacing:-0.02em; }
     .hero h1 span { color:var(--inhouse-red); }
-    .hero p { color:rgba(248,249,250,0.78); max-width:560px; margin-bottom:30px; }
+    .hero p { color:rgba(248,249,250,0.8); max-width:570px; margin-bottom:30px; font-size:1.02rem; }
     .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:36px; }
-    .hero-specs { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; padding-top:24px; border-top:1px solid var(--border-dark); }
-    .hero-spec-item strong { display:block; font-family:'Montserrat',sans-serif; font-size:1.25rem; color:var(--inhouse-red); font-weight:800; }
-    .maps-hero-box { background:#22252A; border:1px solid rgba(255,255,255,0.14); border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-dark); }
-    .maps-box-header { padding:18px 22px; background:linear-gradient(135deg,#2B2F36 0%,#1C1E22 100%); border-bottom:1px solid var(--border-dark); display:flex; justify-content:space-between; align-items:center; gap:14px; }
-    .maps-status { font-size:0.74rem; font-weight:700; text-transform:uppercase; color:#fff; background:var(--inhouse-red); padding:5px 11px; border-radius:4px; }
-    .maps-frame-wrap { width:100%; height:280px; background:#141619; }
+    .hero-specs {
+      display:grid; grid-template-columns:repeat(3,1fr); gap:18px;
+      padding-top:24px; border-top:1px solid var(--border-dark);
+    }
+    .hero-spec-item strong { display:block; font-family:'Montserrat',sans-serif; font-size:1.3rem; color:var(--inhouse-red); font-weight:800; }
+    .hero-spec-item span { font-size:0.84rem; color:rgba(248,249,250,0.72); }
+
+    .maps-hero-box {
+      background:#22252A; border:1px solid rgba(255,255,255,0.14);
+      border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-dark);
+    }
+    .maps-box-header {
+      padding:18px 22px; background:linear-gradient(135deg,#2B2F36 0%,#1C1E22 100%);
+      border-bottom:1px solid var(--border-dark);
+      display:flex; justify-content:space-between; align-items:center; gap:14px;
+    }
+    .maps-status {
+      font-size:0.72rem; font-weight:700; text-transform:uppercase;
+      color:#fff; background:var(--inhouse-red); padding:5px 11px; border-radius:4px;
+    }
+    .maps-frame-wrap { width:100%; height:290px; background:#141619; }
     .maps-frame-wrap iframe { width:100%; height:100%; border:0; }
-    .maps-box-footer { padding:18px 22px; background:#1B1D21; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
-    .maps-address strong { display:block; font-size:0.88rem; color:#fff; }
-    .maps-address span { font-size:0.78rem; color:rgba(248,249,250,0.7); }
-    .section { padding:84px 0; }
+    .maps-box-footer {
+      padding:18px 22px; background:#1B1D21;
+      display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;
+    }
+    .maps-address strong { display:block; font-size:0.9rem; color:#fff; }
+    .maps-address span { font-size:0.8rem; color:rgba(248,249,250,0.7); }
+
+    /* Catalogue */
+    .section { padding:88px 0; }
     .section-header { text-align:center; max-width:740px; margin:0 auto 48px; }
-    .section-eyebrow { font-family:'Montserrat',sans-serif; font-size:0.76rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--inhouse-red); display:block; margin-bottom:10px; }
-    .section-header h2 { font-size:clamp(1.8rem,3.2vw,2.55rem); margin-bottom:14px; }
-    .tabs-nav { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-bottom:40px; }
-    .tab-btn { padding:10px 18px; border-radius:50px; border:1px solid var(--border-light); background:var(--bg-white); color:var(--text-dark); font-family:'Montserrat',sans-serif; font-size:0.8rem; font-weight:700; cursor:pointer; }
-    .tab-btn.active { background:var(--inhouse-red); color:#fff; border-color:var(--inhouse-red); }
-    .catalog-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
-    .product-card { background:var(--bg-white); border-radius:var(--radius-md); overflow:hidden; border:1px solid var(--border-light); box-shadow:var(--shadow-card); display:flex; flex-direction:column; }
+    .section-eyebrow {
+      font-family:'Montserrat',sans-serif; font-size:0.76rem; font-weight:700;
+      letter-spacing:0.14em; text-transform:uppercase; color:var(--inhouse-red);
+      display:block; margin-bottom:10px;
+    }
+    .section-header h2 { font-size:clamp(1.85rem,3.2vw,2.6rem); margin-bottom:12px; }
+    .section-header p { color:var(--text-muted); }
+
+    .tabs-nav { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-bottom:42px; }
+    .tab-btn {
+      padding:10px 18px; border-radius:50px; border:1px solid var(--border-light);
+      background:var(--bg-white); color:var(--text-dark);
+      font-family:'Montserrat',sans-serif; font-size:0.8rem; font-weight:700; cursor:pointer;
+      transition:all 0.25s var(--ease-fluid);
+    }
+    .tab-btn:hover { border-color:var(--inhouse-red); color:var(--inhouse-red); transform:translateY(-1px); }
+    .tab-btn.active { background:var(--inhouse-red); color:#fff; border-color:var(--inhouse-red); box-shadow:0 8px 18px rgba(240,78,69,0.25); }
+
+    .catalog-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+    .product-card {
+      background:var(--bg-white); border-radius:var(--radius-md); overflow:hidden;
+      border:1px solid var(--border-light); box-shadow:var(--shadow-card);
+      display:flex; flex-direction:column;
+      transition:transform 0.35s var(--ease-fluid), box-shadow 0.35s var(--ease-fluid);
+    }
+    .product-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-card-hover); }
     .product-card.hidden { display:none; }
     .product-img { aspect-ratio:16/11; background:#22252A; position:relative; overflow:hidden; }
-    .product-img img { width:100%; height:100%; object-fit:cover; }
-    .product-badge { position:absolute; top:12px; left:12px; z-index:2; background:var(--inhouse-dark); color:#fff; font-size:0.7rem; font-weight:700; padding:5px 10px; border-radius:4px; border-left:3px solid var(--inhouse-red); }
-    .img-thumbs { position:absolute; bottom:10px; right:10px; z-index:3; display:flex; gap:6px; background:rgba(22,24,27,0.78); padding:5px; border-radius:8px; }
-    .thumb-dot { width:38px; height:28px; border-radius:4px; overflow:hidden; border:2px solid transparent; cursor:pointer; padding:0; background:none; }
-    .thumb-dot.active { border-color:var(--inhouse-red); }
+    .product-img img { width:100%; height:100%; object-fit:cover; transition:transform 0.55s var(--ease-fluid); }
+    .product-card:hover .product-img img { transform:scale(1.04); }
+    .product-badge {
+      position:absolute; top:12px; left:12px; z-index:2;
+      background:var(--inhouse-dark); color:#fff; font-size:0.7rem; font-weight:700;
+      padding:5px 10px; border-radius:4px; border-left:3px solid var(--inhouse-red);
+    }
+    .img-thumbs {
+      position:absolute; bottom:10px; right:10px; z-index:3;
+      display:flex; gap:6px; background:rgba(22,24,27,0.82); backdrop-filter:blur(6px);
+      padding:5px; border-radius:8px;
+    }
+    .thumb-dot {
+      width:38px; height:28px; border-radius:4px; overflow:hidden;
+      border:2px solid transparent; cursor:pointer; padding:0; background:none;
+      transition:border-color 0.2s ease, transform 0.2s ease;
+    }
+    .thumb-dot.active { border-color:var(--inhouse-red); transform:scale(1.05); }
     .thumb-dot img { width:100%; height:100%; object-fit:cover; }
-    .product-body { padding:22px; display:flex; flex-direction:column; flex-grow:1; }
-    .product-cat { font-size:0.72rem; text-transform:uppercase; color:var(--inhouse-red); font-weight:700; margin-bottom:6px; }
-    .product-body h3 { font-size:1.2rem; margin-bottom:10px; }
-    .product-body p { font-size:0.87rem; color:var(--text-muted); margin-bottom:16px; flex-grow:1; }
-    .product-specs-list { list-style:none; border-top:1px solid var(--border-light); padding-top:12px; margin-bottom:18px; display:flex; flex-wrap:wrap; gap:7px; }
-    .product-specs-list li { font-size:0.73rem; background:var(--bg-light); padding:4px 9px; border-radius:4px; font-weight:600; }
-    .card-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-    footer { background:#0E1012; color:rgba(248,249,250,0.72); padding:40px 0; font-size:0.84rem; }
-    .wa-float { position:fixed; bottom:22px; right:22px; z-index:999; background:var(--whatsapp); color:#0E1012; padding:13px 20px; border-radius:50px; font-family:'Montserrat',sans-serif; font-size:0.82rem; font-weight:800; }
-    @media (max-width:1024px) { .hero-grid, .catalog-grid { grid-template-columns:1fr 1fr; } }
-    @media (max-width:768px) { .topbar, .nav-cta .btn-red { display:none; } .hero-grid, .catalog-grid { grid-template-columns:1fr; } .mobile-toggle { display:block; } nav { display:none; } nav.open { display:block; } }
+    .product-body { padding:24px; display:flex; flex-direction:column; flex-grow:1; }
+    .product-cat { font-size:0.72rem; text-transform:uppercase; color:var(--inhouse-red); font-weight:700; margin-bottom:6px; letter-spacing:0.06em; }
+    .product-body h3 { font-size:1.18rem; margin-bottom:10px; }
+    .product-body p { font-size:0.88rem; color:var(--text-muted); margin-bottom:16px; flex-grow:1; }
+    .product-specs-list {
+      list-style:none; border-top:1px solid var(--border-light);
+      padding-top:12px; margin-bottom:18px; display:flex; flex-wrap:wrap; gap:7px;
+    }
+    .product-specs-list li {
+      font-size:0.74rem; background:var(--bg-light); padding:4px 10px;
+      border-radius:4px; font-weight:600; color:var(--text-dark);
+    }
+    .card-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+
+    /* Section Contact complète */
+    .contact-section {
+      padding:88px 0;
+      background:linear-gradient(180deg,#181A1F 0%,#101215 100%);
+      color:#fff;
+    }
+    .contact-grid { display:grid; grid-template-columns:1fr 1.05fr; gap:34px; align-items:stretch; }
+    .contact-card {
+      background:rgba(255,255,255,0.04); border:1px solid var(--border-dark);
+      border-radius:var(--radius-lg); padding:32px;
+      display:flex; flex-direction:column; gap:20px;
+    }
+    .contact-info-list { display:grid; gap:16px; }
+    .contact-item {
+      display:flex; gap:14px; align-items:flex-start;
+      padding:14px 16px; border-radius:var(--radius-md);
+      background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07);
+    }
+    .contact-item strong { display:block; font-size:0.88rem; color:#fff; }
+    .contact-item span, .contact-item a { font-size:0.86rem; color:rgba(248,249,250,0.78); }
+    .contact-item a:hover { color:#FF8B84; }
+
+    .form-group { margin-bottom:14px; }
+    .form-group label { display:block; font-size:0.8rem; font-weight:700; margin-bottom:6px; color:rgba(248,249,250,0.88); }
+    .form-group input, .form-group select, .form-group textarea {
+      width:100%; padding:12px 14px; border-radius:var(--radius-sm);
+      border:1px solid rgba(255,255,255,0.16); background:#131519; color:#fff;
+      font-family:inherit; font-size:0.92rem;
+    }
+    .form-group textarea { min-height:110px; resize:vertical; }
+    .form-status { margin-top:10px; font-size:0.86rem; color:#86EFAC; min-height:22px; }
+
+    footer { background:#0B0C0E; color:rgba(248,249,250,0.72); padding:32px 0; font-size:0.84rem; border-top:1px solid var(--border-dark); }
+    .wa-float {
+      position:fixed; bottom:22px; right:22px; z-index:999;
+      background:var(--whatsapp); color:#0E1012; padding:13px 20px; border-radius:50px;
+      font-family:'Montserrat',sans-serif; font-size:0.82rem; font-weight:800;
+      box-shadow:0 12px 28px rgba(37,211,102,0.32); transition:transform 0.25s var(--ease-fluid);
+    }
+    .wa-float:hover { transform:translateY(-3px); }
+
+    @media (max-width:1024px) {
+      .hero-grid, .catalog-grid, .contact-grid { grid-template-columns:1fr 1fr; }
+      .contact-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:768px) {
+      .topbar, .nav-cta .btn-red { display:none; }
+      .hero-grid, .catalog-grid { grid-template-columns:1fr; }
+      .hero-specs { grid-template-columns:1fr; }
+      .mobile-toggle { display:block; }
+      nav {
+        display:none; position:absolute; top:86px; left:0; right:0;
+        background:#16181B; border-bottom:1px solid var(--border-dark); padding:18px 24px;
+      }
+      nav.open { display:block; }
+      nav ul { flex-direction:column; align-items:flex-start; gap:16px; }
+    }
   </style>
 </head>
 <body>
@@ -115,19 +316,29 @@
 
   <header id="siteHeader">
     <div class="container nav-inner">
-      <a href="#" aria-label="SARL inHouse">
-        <svg class="inhouse-svg-logo" viewBox="0 0 360 125" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M58 34L135 6L212 34" stroke="#F04E45" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="95" y="90" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-size="52" font-weight="700">House</text>
-        </svg>
+      <a href="#" class="brand-link" id="brandLink" aria-label="SARL inHouse">
+        <img
+          src="images/logo_sarl_inhouse.png"
+          alt="SARL inHouse — Happiness at Home"
+          class="brand-logo-img"
+          onerror="document.getElementById('brandLink').classList.add('no-img');"
+        >
+        <span class="brand-fallback">
+          <svg class="inhouse-svg-logo" viewBox="0 0 360 125" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M44 38L135 8L226 38" stroke="#F04E45" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="16" y="96" fill="#F04E45" font-family="Montserrat, sans-serif" font-size="50" font-weight="800">in</text>
+            <text x="72" y="96" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-size="50" font-weight="700">House</text>
+          </svg>
+        </span>
       </a>
+
       <nav id="mainNav">
         <ul>
           <li><a href="#catalogue">Catalogue</a></li>
-          <li><a href="#contact">Contact</a></li>
-          <li><a href="admin.html">Admin</a></li>
+          <li><a href="#contact">Contact & Devis</a></li>
         </ul>
       </nav>
+
       <div class="nav-cta">
         <a href="tel:+213550018045" class="btn btn-red">+213 550 01 80 45</a>
         <a href="https://wa.me/213550018045" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">WhatsApp</a>
@@ -138,13 +349,13 @@
 
   <section class="hero">
     <div class="container hero-grid">
-      <div>
+      <div class="reveal is-visible">
         <span class="hero-badge">Distributeur Exclusif en Algérie</span>
         <h1>Parquet stratifié allemand <span>MyFloor</span> & agencement sur mesure.</h1>
-        <p>Dély Ibrahim, Alger — devis gratuits par téléphone ou WhatsApp.</p>
+        <p>Showroom à Dély Ibrahim, Alger : collections MyFloor by Swiss Krono, revêtements Gerflor, terrasses composites, portes Sapelli et cuisines sur mesure.</p>
         <div class="hero-actions">
-          <a href="https://wa.me/213550018045?text=Bonjour%20SARL%20inHouse,%20devis%20gratuit." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Devis gratuit sur WhatsApp</a>
-          <a href="#catalogue" class="btn btn-outline-light">Voir le catalogue</a>
+          <a href="https://wa.me/213550018045?text=Bonjour%20SARL%20inHouse,%20je%20souhaite%20un%20devis%20gratuit." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Devis gratuit sur WhatsApp</a>
+          <a href="#catalogue" class="btn btn-outline-light">Explorer le catalogue</a>
         </div>
         <div class="hero-specs">
           <div class="hero-spec-item"><strong>30 ans</strong><span>Garantie MyFloor</span></div>
@@ -152,7 +363,8 @@
           <div class="hero-spec-item"><strong>Sur mesure</strong><span>Cuisines & portes</span></div>
         </div>
       </div>
-      <div class="maps-hero-box">
+
+      <div class="maps-hero-box reveal is-visible">
         <div class="maps-box-header">
           <strong style="color:#fff;">Showroom SARL inHouse</strong>
           <span class="maps-status">Dély Ibrahim</span>
@@ -163,7 +375,7 @@
         <div class="maps-box-footer">
           <div class="maps-address">
             <strong>Route nationale 36, n° 08 — Dély Ibrahim</strong>
-            <span>Échantillons visibles en magasin</span>
+            <span>Échantillons visibles en magasin • Lun–Sam</span>
           </div>
           <a href="https://maps.app.goo.gl/UhCasABmyhRdWrfV6?g_st=ic" target="_blank" rel="noopener noreferrer" class="btn btn-red">Ouvrir Google Maps</a>
         </div>
@@ -174,8 +386,9 @@
   <section class="section" id="catalogue">
     <div class="container">
       <div class="section-header reveal">
-        <span class="section-eyebrow">Catalogue</span>
+        <span class="section-eyebrow">Catalogue Showroom</span>
         <h2>Revêtements, menuiserie & agencement</h2>
+        <p>Filtrez par rubrique et parcourez les finitions disponibles en showroom à Alger.</p>
       </div>
       <div class="tabs-nav" id="catalogTabs">
         <button class="tab-btn active" data-filter="all">Tout voir</button>
@@ -189,9 +402,84 @@
     </div>
   </section>
 
-  <footer id="contact">
-    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;">
-      <span>Route nationale 36, n° 08, Dély Ibrahim, Alger • +213 550 01 80 45</span>
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">Contact & Devis</span>
+        <h2 style="color:#fff;">Visitez notre showroom ou demandez un devis</h2>
+        <p style="color:rgba(248,249,250,0.75);">Notre équipe à Dély Ibrahim vous accompagne pour vos métrés, choix d'essences et chiffrages.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card reveal">
+          <div class="contact-info-list">
+            <div class="contact-item">
+              <div>
+                <strong>Adresse du showroom</strong>
+                <span>Route nationale 36, n° 08, Dély Ibrahim, Alger, Algérie</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div>
+                <strong>Téléphone & WhatsApp</strong>
+                <a href="tel:+213550018045">+213 550 01 80 45</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div>
+                <strong>E-mail</strong>
+                <a href="mailto:contact@inhouse.dz">contact@inhouse.dz</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div>
+                <strong>Horaires d'ouverture</strong>
+                <span>Samedi – Jeudi : 08h30 – 17h30 (réception sur rendez-vous possible)</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;">
+            <a href="https://maps.app.goo.gl/UhCasABmyhRdWrfV6?g_st=ic" target="_blank" rel="noopener noreferrer" class="btn btn-red">Itinéraire Google Maps</a>
+            <a href="https://wa.me/213550018045" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Discuter sur WhatsApp</a>
+          </div>
+        </div>
+
+        <form class="contact-card reveal" id="quoteForm">
+          <h3 style="color:#fff;font-size:1.25rem;">Demande de devis rapide</h3>
+          <div class="form-group">
+            <label for="clientName">Nom complet / Société</label>
+            <input id="clientName" type="text" placeholder="Ex. Karim Benali — Cabinet d'architecture" required>
+          </div>
+          <div class="form-group">
+            <label for="clientPhone">Téléphone</label>
+            <input id="clientPhone" type="tel" placeholder="Ex. 0550 00 00 00" required>
+          </div>
+          <div class="form-group">
+            <label for="clientNeed">Besoin principal</label>
+            <select id="clientNeed">
+              <option value="Parquet MyFloor">Parquet MyFloor by Swiss Krono</option>
+              <option value="Gerflor / PVC">Revêtement PVC Gerflor</option>
+              <option value="Terrasse / Extérieur">Parquet composite & extérieur</option>
+              <option value="Portes & Escaliers">Portes Sapelli & escaliers</option>
+              <option value="Cuisines & Agencement">Cuisines, dressings & agencement</option>
+              <option value="Films Vitrage">Films anti-chaleur & anti-UV</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="clientMsg">Surface approximative & détails</label>
+            <textarea id="clientMsg" placeholder="Ex. 120 m² en chêne naturel, livraison Alger..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-whatsapp" style="width:100%;padding:14px;">Envoyer la demande sur WhatsApp</button>
+          <div class="form-status" id="formStatus"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+      <span>Route nationale 36, n° 08, Dély Ibrahim, Alger • +213 550 01 80 45 • contact@inhouse.dz</span>
       <span>&copy; <span id="currentYear"></span> SARL inHouse Algérie</span>
     </div>
   </footer>
@@ -214,6 +502,17 @@
       { category:'vitrage', badge:'Origine USA', subtitle:'Protection Solaire', title:'Film Anti-Chaleur & Anti-UV Chrome 285 XC', description:'Réduit la chaleur et protège des UV.', specs:['90% solaire','99% UV'], images:['images/Film_Anti-Chaleur_Anti-UV_Chrome_285_XC.png'], whatsapp_text:'Bonjour SARL inHouse, devis film.' }
     ];
 
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
     function renderProducts(items) {
       grid.innerHTML = '';
       items.forEach((p, i) => {
@@ -226,12 +525,13 @@
         const wa = encodeURIComponent(p.whatsapp_text || `Bonjour SARL inHouse, devis pour ${p.title}.`);
 
         const card = document.createElement('article');
-        card.className = 'product-card reveal is-visible';
+        card.className = 'product-card reveal';
         card.dataset.category = p.category;
+        card.style.transitionDelay = `${Math.min(i * 60, 300)}ms`;
         card.innerHTML = `
           <div class="product-img">
             <span class="product-badge">${p.badge || 'Showroom'}</span>
-            <img id="${imgId}" src="${imgs[0]}" alt="${p.title}">
+            <img id="${imgId}" src="${imgs[0]}" alt="${p.title}" loading="lazy">
             ${thumbs}
           </div>
           <div class="product-body">
@@ -246,6 +546,7 @@
           </div>
         `;
         grid.appendChild(card);
+        revealObserver.observe(card);
       });
 
       grid.querySelectorAll('.thumb-dot').forEach(dot => {
@@ -276,28 +577,48 @@
       bindTabs();
 
       if (SUPABASE_URL.startsWith('http')) {
-        const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-        const [{ data: cats }, { data: prods, error }] = await Promise.all([
-          supabase.from('categories').select('*').order('sort_order', { ascending: true }),
-          supabase.from('products').select('*').order('sort_order', { ascending: true }).order('created_at', { ascending: false })
-        ]);
+        try {
+          const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+          const [{ data: cats }, { data: prods, error }] = await Promise.all([
+            supabase.from('categories').select('*').order('sort_order', { ascending: true }),
+            supabase.from('products').select('*').order('sort_order', { ascending: true }).order('created_at', { ascending: false })
+          ]);
 
-        if (cats && cats.length) {
-          const tabsNav = document.getElementById('catalogTabs');
-          tabsNav.innerHTML = `<button class="tab-btn active" data-filter="all">Tout voir</button>` +
-            cats.map(c => `<button class="tab-btn" data-filter="${c.slug}">${c.label}</button>`).join('');
-          bindTabs();
-        }
+          if (cats && cats.length) {
+            const tabsNav = document.getElementById('catalogTabs');
+            tabsNav.innerHTML = `<button class="tab-btn active" data-filter="all">Tout voir</button>` +
+              cats.map(c => `<button class="tab-btn" data-filter="${c.slug}">${c.label}</button>`).join('');
+            bindTabs();
+          }
 
-        if (!error && prods && prods.length) renderProducts(prods);
+          if (!error && prods && prods.length) renderProducts(prods);
+        } catch (_) {}
       }
     }
 
+    document.getElementById('quoteForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const phone = document.getElementById('clientPhone').value.trim();
+      const need = document.getElementById('clientNeed').value;
+      const msg = document.getElementById('clientMsg').value.trim();
+      const text = encodeURIComponent(
+        `Bonjour SARL inHouse,\nNom : ${name}\nTél : ${phone}\nBesoin : ${need}\nDétails : ${msg || 'Merci de me recontacter.'}`
+      );
+      window.open(`https://wa.me/213550018045?text=${text}`, '_blank', 'noopener,noreferrer');
+      document.getElementById('formStatus').textContent = 'Demande préparée dans WhatsApp.';
+    });
+
     document.getElementById('currentYear').textContent = new Date().getFullYear();
-    document.getElementById('mobileToggle').addEventListener('click', () => document.getElementById('mainNav').classList.toggle('open'));
+    const header = document.getElementById('siteHeader');
+    const nav = document.getElementById('mainNav');
+    document.getElementById('mobileToggle').addEventListener('click', () => nav.classList.toggle('open'));
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
     window.addEventListener('scroll', () => {
       const h = document.documentElement.scrollHeight - window.innerHeight;
       document.getElementById('scrollProgress').style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+      header.classList.toggle('scrolled', window.scrollY > 18);
     }, { passive: true });
 
     initCatalog();
